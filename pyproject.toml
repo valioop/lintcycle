@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "valioop-lintcycle"
+version = "1.0.0"
+description = "Unified, language-aware linter runner for the ValiOOP ecosystem"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "valioop-core>=1.0.0,<2.0.0",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+valioop-lintcycle = "valioop_lintcycle.cli:cli"
+
+[project.entry-points."valioop.tools"]
+lintcycle = "valioop_lintcycle.adapter:get_adapter"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/valioop_lintcycle"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
